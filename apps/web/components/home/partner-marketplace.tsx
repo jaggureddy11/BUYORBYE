@@ -36,6 +36,20 @@ const partners = [
   },
 ];
 
+const containerVariants = {
+  animate: {
+    x: [0, -640],
+    transition: {
+      x: {
+        repeat: Infinity,
+        repeatType: "loop",
+        duration: 10,
+        ease: "linear",
+      },
+    },
+  },
+};
+
 export function PartnerMarketplace() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
@@ -46,6 +60,44 @@ export function PartnerMarketplace() {
         {partners.map((partner) => (
           <PartnerCard key={partner.id} partner={partner} />
         ))}
+      </div>
+      {/* Rolling Logos Animation */}
+      <div className="mt-16 overflow-hidden">
+        <motion.div
+          className="flex space-x-8"
+          animate={{
+            x: [0, -608],
+            transition: {
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 20,
+                ease: "linear",
+              },
+            },
+          }}
+        >
+          {[...partners, ...partners].map((partner, index) => (
+            <div
+              key={`${partner.id}-rolling-${index}`}
+              className="flex-shrink-0"
+            >
+              <div className="flex h-16 w-32 items-center justify-center">
+                {partner.id === "ajio" ? (
+                  <div className="text-xl font-bold text-black">AJIO</div>
+                ) : (
+                  <Image
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    width={80}
+                    height={40}
+                    className="object-contain"
+                  />
+                )}
+              </div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/providers";
 import { cn } from "@/lib/utils/cn";
 import { Shell } from "@/components/layout/shell";
 
-const sans = Roboto({
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: "100 900",
   display: "swap",
 });
 
-const display = Bebas_Neue({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400"],
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-mono",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -56,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cn(sans.variable, display.variable)}>
+    <html lang="en" className={cn(geistSans.variable, geistMono.variable)} suppressHydrationWarning={true}>
       <body className="bg-background min-h-screen">
         <Providers>
           <Shell>{children}</Shell>

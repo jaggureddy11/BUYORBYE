@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "name": "Sample Product 1",
+    "description": "Description for sample product 1",
+    "platform": "amazon",
+    "price": "10.99",
+    "image": "https://example.com/image1.jpg"
+  },
+  {
+    "id": "2",
+    "name": "Sample Product 2",
+    "description": "Description for sample product 2",
+    "platform": "flipkart",
+    "price": "15.99",
+    "image": "https://example.com/image2.jpg"
+  }
+]

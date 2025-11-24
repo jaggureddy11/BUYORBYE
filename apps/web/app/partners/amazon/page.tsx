@@ -1,23 +1,66 @@
+"use client";
+
+import { useState, useEffect } from "react";
+
+interface Product {
+  id: string;
+  name: string;
+  description: string;
+  platform: string;
+  price: string;
+  image: string;
+  link: string;
+  review: string;
+}
+
 export default function AmazonPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    const storedProducts = localStorage.getItem("products");
+    if (storedProducts) {
+      const allProducts = JSON.parse(storedProducts);
+      setProducts(allProducts.filter((p: Product) => p.platform === "amazon"));
+    }
+  }, []);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <h1 className="mb-8 text-center text-4xl font-bold uppercase tracking-tight text-black">
         Amazon Products
       </h1>
-      <p className="text-center text-lg text-gray-600">
-        Admin can add products here for Amazon.
-      </p>
-      {/* Placeholder for product list */}
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {/* Example product cards */}
-        <div className="rounded-lg border border-gray-200 p-4 shadow-sm">
-          <h2 className="text-xl font-semibold">Sample Product 1</h2>
-          <p className="text-gray-600">Description here.</p>
-        </div>
-        <div className="rounded-lg border border-gray-200 p-4 shadow-sm">
-          <h2 className="text-xl font-semibold">Sample Product 2</h2>
-          <p className="text-gray-600">Description here.</p>
-        </div>
+        {products.length > 0 ? (
+          products.map((product) => (
+            <div key={product.id} className="rounded-lg border border-gray-200 p-4 shadow-sm">
+              {product.image && (
+                <a href={product.image} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="mb-4 h-64 w-full rounded cursor-pointer object-cover hover:opacity-90 transition-opacity"
+                  />
+                </a>
+              )}
+              <h2 className="text-xl font-semibold mb-2">{product.name}</h2>
+              <p className="text-gray-600 mb-2">{product.description}</p>
+              <p className="text-sm text-gray-500 mb-2">Review: {product.review || "No review yet"}</p>
+              <p className="text-lg font-bold text-green-600 mb-4">₹{product.price}</p>
+              <a
+                href={product.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full rounded bg-orange-500 px-4 py-2 text-center text-white hover:bg-orange-600"
+              >
+                Buy on Amazon
+              </a>
+            </div>
+          ))
+        ) : (
+          <p className="col-span-full text-center text-gray-600">
+            No products added yet. Admin can add products from the admin panel.
+          </p>
+        )}
       </div>
     </div>
   );
